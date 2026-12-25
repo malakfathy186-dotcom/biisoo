@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مفاجأة 2027 يا حمودي ✨</title>
+  <style>
+    :root {
+      --bg1: #16070d;
+      --bg2: #360d1d;
+      --gold: #f5d08a;
+      --rose: #ff8fb1;
+      --card: rgba(255, 255, 255, 0.08);
+      --border: rgba(245, 208, 138, 0.32);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: "Segoe UI", Tahoma, sans-serif; }
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at top, var(--bg2), var(--bg1) 70%);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      overflow-x: hidden;
+    }
+    .card {
+      width: 100%;
+      max-width: 520px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      padding: 32px 24px;
+      backdrop-filter: blur(14px);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      text-align: center;
+    }
+    h1 { color: var(--gold); font-size: 1.7rem; margin-bottom: 10px; }
+    .hint { color: #ffd9e6; font-size: 0.95rem; margin-top: 14px; }
+    input {
+      width: 100%;
+      padding: 14px 16px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: rgba(0, 0, 0, 0.35);
+      color: #fff;
+      font-size: 1rem;
+      text-align: center;
+      margin-bottom: 14px;
+      outline: none;
+    }
+    button {
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--gold), #e09f5a);
+      color: #210912;
+      font-weight: 700;
+      font-size: 1.05rem;
+      cursor: pointer;
+    }
+    .msg {
+      margin-top: 14px;
+      min-height: 28px;
+      font-size: 0.98rem;
+      line-height: 1.6;
+    }
+    .err { color: #ff6b8b; }
+    .warn { color: var(--gold); }
+    .shake { animation: shake 0.35s ease; }
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-8px); }
+      75% { transform: translateX(8px); }
+    }
+    .surprise { display: none; text-align: right; }
+    .letter p {
+      margin-bottom: 14px;
+      line-height: 1.9;
+      font-size: 1.03rem;
+      color: #fff4f8;
+    }
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 20px;
+    }
+    .gallery img, .media-box video {
+      width: 100%;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      object-fit: cover;
+    }
+    .gallery img { height: 190px; }
+    .media-box { margin-top: 14px; display: grid; gap: 12px; }
+  </style>
+</head>
+<body>
+  <div class="card" id="lockScreen">
+    <h1>رأس السنة 2027 ✨</h1>
+    <input type="password" id="passInput" placeholder="اكتب الباسوورد هنا..." />
+    <button onclick="checkPass()">افتح المفاجأة</button>
+    <div class="hint">البأسوورد أول يوم اتقابلنا فيه ي كتكوتى</div>
+    <div class="msg" id="msgBox"></div>
+  </div>
+
+  <div class="card surprise" id="surpriseScreen">
+    <h1 style="text-align:center;">كل سنة وإنت معايا في 2027 🥂</h1>
+    <div class="letter">
+      <p>كل سنة وإنت طيب يا حبيبي، وكل سنة وإحنا مع بعض في 2027 ودايمًا.</p>
+      <p>بص يا حمودي، أنا مش عارفة أبدأ منين ولا أقول إيه، بس السنة دي وأنا جنبك كانت أحلى وأغلى حاجة حصلتلي. كل لحظة ضحكنا فيها، وكل خناقة صغيرة خلصت بكلمة، وكل نظرة بيننا كانت بتخليني أحبك أكتر يا بيسووو.</p>
+      <p>يا كتكوتي، وجودك في حياتي مش مجرد علاقة، ده أمان وراحة وبيت. مهما الدنيا لفت بينا، هتفضل إنت الشخص اللي نفسي أبدأ معاه كل سنة جديدة وأنا مطمنة.</p>
+      <p>والصور والفيديوهات اللي تحت دي مش مجرد ذكريات، دي حكايتنا: صورنا سوا من أول لمسة إيد وضحكاتنا في المراية لحد كل خروجة جمعتنا، وفيديوهاتنا اللي مفيش زيها.</p>
+      <p>ربنا يخليك ليا يا أحلى حاجة في 2026، ويكتب لنا في 2027 أيام كلها فرح ونجاح وقرب من بعض. بحبك يا حبيبي.</p>
+    </div>
+
+    <div class="gallery" id="gallery"></div>
+    <div class="media-box">
+      <video src="1000613430.mp4" controls playsinline></video>
+      <!-- لو عندك فيديو تاني، شيلي العلامتين اللي في الأول والآخر وحطي اسمه -->
+      <!-- <video src="video_2.mp4" controls playsinline></video> -->
+    </div>
+  </div>
+
+  <script>
+    // الباسوورد أول يوم اتقابلنا فيه
+    const SECRET_PASSWORD = "6/9/2026";
+
+    const COUPLE_PHOTOS = [
+      "1000556195.jpg",
+      "1000598648.jpg",
+      "1000556535.jpg",
+      "1000598643.jpg",
+      "1000613348.jpg",
+      "1000613373.jpg"
+    ];
+
+    let emptyAttempts = 0;
+    let wrongAttempts = 0;
+
+    function checkPass() {
+      const input = document.getElementById("passInput");
+      const msg = document.getElementById("msgBox");
+      const lock = document.getElementById("lockScreen");
+      const val = input.value.trim();
+
+      lock.classList.remove("shake");
+      void lock.offsetWidth;
+
+      if (!val) {
+        emptyAttempts++;
+        lock.classList.add("shake");
+        msg.className = "msg warn";
+        msg.textContent = emptyAttempts === 1
+          ? "الباسوورد يا بيسو ياريت متكونش ناسيه 🥺"
+          : "انت شكلك ناسيه ولا إيه 🤨";
+        return;
+      }
+
+      if (val !== SECRET_PASSWORD) {
+        wrongAttempts++;
+        lock.classList.add("shake");
+        msg.className = "msg err";
+        msg.textContent = wrongAttempts === 1
+          ? "انت مش فاكر اول يوم اتقابلنا فيه دا انت ليلتك سودا 😠"
+          : "دا انت فعلا ناسيه بقاا 😔";
+        return;
+      }
+
+      renderGallery();
+      lock.style.display = "none";
+      document.getElementById("surpriseScreen").style.display = "block";
+    }
+
+    function renderGallery() {
+      const gallery = document.getElementById("gallery");
+      gallery.innerHTML = COUPLE_PHOTOS
+        .map(src => `<img src="${src}" alt="ذكرى" />`)
+        .join("");
+    }
+  </script>
+</body>
+</html>
